@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Marico AI Telecaller Console</title>
+  <link rel="stylesheet" href="/static/style.css?v=9">
+</head>
+<body>
+  <header>
+    <h1>Marico AI Telecaller</h1>
+    <span id="demo-time" class="muted"></span>
+    <span class="spacer"></span>
+    <button id="reset" class="ghost">Reset demo</button>
+  </header>
+
+  <main>
+    <!-- Left: who to call -->
+    <section class="panel" id="queue-panel">
+      <h2>Call queue <span id="queue-count" class="muted"></span></h2>
+      <form id="dial-form" class="dial" autocomplete="off">
+        <input id="dial-id" type="text" placeholder="Retailer ID, e.g. R003" aria-label="Retailer ID">
+        <button type="submit" class="primary">Call</button>
+      </form>
+      <div id="queue"></div>
+    </section>
+
+    <!-- Centre: the live call -->
+    <section class="panel" id="call-panel">
+      <div id="call-head">
+        <div>
+          <h2 id="call-title">No active call</h2>
+          <div id="call-sub" class="muted">Pick a retailer from the queue and press Call.</div>
+        </div>
+        <button id="end" class="danger" disabled>End call</button>
+      </div>
+
+      <div id="transcript" aria-live="polite"></div>
+      <div id="status" class="muted"></div>
+
+      <div id="controls">
+        <button id="mic" class="mic" disabled>Start voice chat</button>
+        <button id="voice-off" class="ghost" hidden>Stop voice</button>
+        <label><input type="checkbox" id="speak-toggle" checked> Speak replies</label>
+        <label title="Recognised words wait in the text box so you can correct them"><input type="checkbox" id="review-toggle"> Check before sending</label>
+      </div>
+      <div id="speech-note" class="note" hidden></div>
+
+      <form id="say-form" autocomplete="off">
+        <textarea id="text" rows="1" placeholder="Type what the retailer says…" disabled></textarea>
+        <button type="submit" id="send" disabled>Send</button>
+      </form>
+    </section>
+
+    <!-- Right: the order and what the system did -->
+    <aside class="panel" id="side-panel">
+      <div class="row">
+        <h2>Order</h2>
+        <span id="stage" class="badge">idle</span>
+      </div>
+      <div id="order-panel" class="muted">No order in progress.</div>
+      <div id="previous-orders" class="previous-orders"></div>
+      <ul id="flags" class="flags"></ul>
+
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-tab="tools">Tool log</button>
+        <button class="tab" data-tab="order-json">Order JSON</button>
+        <button class="tab" data-tab="events">Events</button>
+      </div>
+      <div id="tab-tools" class="tab-body"></div>
+      <div id="tab-order-json" class="tab-body" hidden></div>
+      <div id="tab-events" class="tab-body" hidden></div>
+    </aside>
+  </main>
+
+  <script src="/static/app.js?v=9"></script>
+</body>
+</html>
